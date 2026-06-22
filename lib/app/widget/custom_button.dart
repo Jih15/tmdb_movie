@@ -8,6 +8,8 @@ class CustomButton extends StatelessWidget {
   final Color borderColor;
   final Color? textColor;
   final double? borderRadius;
+  final bool isLoading;
+
   const CustomButton({
     super.key,
     required this.label,
@@ -17,6 +19,7 @@ class CustomButton extends StatelessWidget {
     required this.borderColor,
     this.textColor = Colors.white,
     this.borderRadius = 8.0,
+    this.isLoading = false
   });
 
   @override

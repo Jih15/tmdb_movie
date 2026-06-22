@@ -63,7 +63,10 @@ class SplashController extends GetxController
 
     print('Navigate to login');
 
-    Get.offNamed(Routes.LOGIN);
+    if (!isClosed){
+      Get.offNamed(Routes.LOGIN);
+    }
+
   }
 
   @override
