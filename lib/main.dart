@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:tmdb_movie/app/data/services/auth_service.dart';
+import 'package:tmdb_movie/app/data/services/storage_service.dart';
 
 import 'app/routes/app_pages.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Get.putAsync(() => StorageService().init());
+  await Get.putAsync(() => AuthService().init());
+  
   runApp(MyApp());
 }
 
@@ -17,9 +24,7 @@ class MyApp extends StatelessWidget {
       title: "Application",
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,
-      theme: ThemeData(
-        fontFamily: 'PlusJakartaSans'
-      ),
+      theme: ThemeData(fontFamily: 'PlusJakartaSans'),
     );
   }
 }

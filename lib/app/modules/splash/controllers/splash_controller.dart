@@ -1,5 +1,6 @@
 import 'package:flutter/animation.dart';
 import 'package:get/get.dart';
+import 'package:tmdb_movie/app/data/services/auth_service.dart';
 import 'package:tmdb_movie/app/routes/app_pages.dart';
 
 class SplashController extends GetxController
@@ -55,18 +56,19 @@ class SplashController extends GetxController
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.0), weight: 15),
     ]).animate(animationController);
 
-    navigateToLogin();
+    _navigate();
   }
 
-  Future<void> navigateToLogin() async {
+  Future<void> _navigate() async {
     await Future.delayed(const Duration(seconds: 2));
 
-    print('Navigate to login');
+    if (isClosed) return;
 
-    if (!isClosed){
+    if (AuthService.to.isLoggedIn) {
+      Get.offNamed(Routes.HOME);
+    } else {
       Get.offNamed(Routes.LOGIN);
     }
-
   }
 
   @override
