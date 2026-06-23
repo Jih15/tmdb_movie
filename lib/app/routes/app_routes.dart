@@ -6,6 +6,9 @@ abstract class Routes {
   static const HOME = _Paths.HOME;
   static const LOGIN = _Paths.LOGIN;
   static const SPLASH = _Paths.SPLASH;
+  static const WATCHLIST = _Paths.WATCHLIST;
+  static const TRENDING = _Paths.TRENDING;
+  static const RELEASE = _Paths.RELEASE;
 }
 
 abstract class _Paths {
@@ -13,4 +16,7 @@ abstract class _Paths {
   static const HOME = '/home';
   static const LOGIN = '/login';
   static const SPLASH = '/splash';
+  static const WATCHLIST = '/watchlist';
+  static const TRENDING = '/trending';
+  static const RELEASE = '/release';
 }
