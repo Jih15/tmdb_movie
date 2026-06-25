@@ -127,7 +127,10 @@ class HomeView extends GetView<HomeController> {
         final movie = movies[i];
         return GestureDetector(
           onTap: () {
-            Get.toNamed(Routes.DETAIL);
+            Get.toNamed(
+              Routes.DETAIL,
+              arguments: {'id': movie.id, 'mediaType': movie.mediaType},
+            );
           },
           child: Container(
             width: 320,
@@ -210,49 +213,54 @@ class HomeView extends GetView<HomeController> {
       separatorBuilder: (_, __) => const Gap(12),
       itemBuilder: (_, i) {
         final movie = movies[i];
-        return SizedBox(
-          width: 160,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                movie.posterUrl.isNotEmpty
-                    ? Image.network(
-                        movie.posterUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _posterPlaceholder(),
-                      )
-                    : _posterPlaceholder(),
-                // gradient overlay
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.6),
-                        ],
+        return GestureDetector(
+          onTap: () {
+            Get.toNamed(
+              Routes.DETAIL,
+              arguments: {'id': movie.id, 'mediaType': movie.mediaType},
+            );
+          },
+          child: SizedBox(
+            width: 160,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  movie.posterUrl.isNotEmpty
+                      ? Image.network(
+                          movie.posterUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => _posterPlaceholder(),
+                        )
+                      : _posterPlaceholder(),
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withOpacity(0.6),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                // vote badge
-                Positioned(
-                  bottom: 12,
-                  left: 12,
-                  child: _VoteBadge(percent: movie.votePercent),
-                ),
-              ],
+                  Positioned(
+                    bottom: 12,
+                    left: 12,
+                    child: _VoteBadge(percent: movie.votePercent),
+                  ),
+                ],
+              ),
             ),
           ),
         );
       },
     );
   }
-
   Widget _buildGenre() {
     return SizedBox(
       width: double.infinity,

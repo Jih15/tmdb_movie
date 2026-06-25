@@ -30,26 +30,36 @@ class AppPages {
 
   static final routes = [
     GetPage(
-        name: _Paths.HOME,
-        page: () => const HomeView(),
-        binding: HomeBinding(),
-        transition: Transition.rightToLeftWithFade),
+        name: _Paths.SPLASH,
+        page: () => const SplashView(),
+        binding: SplashBinding(),
+        transition: Transition.fadeIn,
+        curve: Curves.linear
+    ),
     GetPage(
         name: _Paths.LOGIN,
         page: () => const LoginView(),
         binding: LoginBinding(),
         transition: Transition.fadeIn,
-        curve: Curves.linear),
+        curve: Curves.linear
+    ),
     GetPage(
-        name: _Paths.SPLASH,
-        page: () => const SplashView(),
-        binding: SplashBinding(),
-        transition: Transition.fadeIn,
-        curve: Curves.linear),
+        name: _Paths.HOME,
+        page: () => const HomeView(),
+        binding: HomeBinding(),
+        transition: Transition.rightToLeftWithFade
+    ),
     GetPage(
       name: _Paths.WATCHLIST,
       page: () => const WatchlistView(),
       binding: WatchlistBinding(),
+      transition: Transition.rightToLeftWithFade
+    ),
+    GetPage(
+      name: _Paths.PROFILE,
+      page: () => const ProfileView(),
+      binding: ProfileBinding(),
+      transition: Transition.rightToLeftWithFade
     ),
     GetPage(
       name: _Paths.TRENDING,
@@ -65,11 +75,6 @@ class AppPages {
       name: _Paths.MAIN,
       page: () => const MainView(),
       binding: MainBinding(),
-    ),
-    GetPage(
-      name: _Paths.PROFILE,
-      page: () => const ProfileView(),
-      binding: ProfileBinding(),
     ),
     GetPage(
       name: _Paths.DETAIL,

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:tmdb_movie/app/data/models/movie_detail_model.dart';
 import '../models/movie_model.dart';
 
 class TmdbService extends GetxService {
@@ -111,5 +112,88 @@ class TmdbService extends GetxService {
       print('getOnTheAirTv error: $e');
     }
     return [];
+  }
+
+  Future<MovieDetailModel?> getMovieDetail(int id, {String mediaType = 'movie'}) async {
+    try {
+      final res = await http.get(
+        Uri.parse('$_baseUrl/$mediaType/$id?language=id-ID'),
+        headers: _headers,
+      );
+        if (res.statusCode == 200) {
+          return MovieDetailModel.fromJson(jsonDecode(res.body));
+        } else {
+          print('getMovieDetail failed: ${res.statusCode} ${res.body}');
+        }
+    } catch (e) {
+      print('getMovieDetail error: $e');
+    }
+    return null;
+  }
+
+  Future<Map<String, List>> getCredits(int id, {String mediaType = 'movie'}) async {
+    try {
+      final res = await http.get(
+        Uri.parse('$_baseUrl/$mediaType/$id/credits?language=id-ID'),
+        headers: _headers,
+      );
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        return {
+          'cast': (data['cast'] as List).map((e) => CastModel.fromJson(e)).toList(),
+          'crew': (data['crew'] as List).map((e) => CrewModel.fromJson(e)).toList(),
+        };
+      }
+    } catch (e) {
+      print('getCredits error: $e');
+    }
+    return {'cast': [], 'crew': []};
+  }
+
+  Future<List<ReviewModel>> getReviews(int id, {String mediaType = 'movie'}) async {
+    try {
+      final res = await http.get(
+        Uri.parse('$_baseUrl/$mediaType/$id/reviews?language=en-US'),
+        headers: _headers,
+      );
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        return (data['results'] as List).map((e) => ReviewModel.fromJson(e)).toList();
+      }
+    } catch (e) {
+      print('getReviews error: $e');
+    }
+    return [];
+  }
+
+Future<List<MovieModel>> getMoviesByIds(List<int> ids) async {
+  final results = await Future.wait(
+    ids.map((id) => getMovieAsMovieModel(id, mediaType: 'movie')),
+  );
+  return results.whereType<MovieModel>().toList();
+}
+
+Future<List<MovieModel>> getSeriesByIds(List<int> ids) async {
+  final results = await Future.wait(
+    ids.map((id) => getMovieAsMovieModel(id, mediaType: 'tv')),
+  );
+  return results.whereType<MovieModel>().toList();
+}
+
+Future<MovieModel?> getMovieAsMovieModel(int id, {String mediaType = 'movie'}) async {
+  try {
+    final res = await http.get(
+      Uri.parse('$_baseUrl/$mediaType/$id?language=id-ID'),
+      headers: _headers,
+    );
+    if (res.statusCode == 200) {
+      final json = jsonDecode(res.body);
+      json['media_type'] = mediaType; 
+      return MovieModel.fromJson(json);
+    }
+  } catch (e) {
+    print('getMovieAsMovieModel error: $e');
+  }
+    return null;
   }
 }

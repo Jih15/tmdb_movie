@@ -158,7 +158,7 @@ class LoginView extends GetView<LoginController> {
                           borderColor: Color.fromRGBO(113, 116, 125, 1),
                           textColor: Color.fromRGBO(63, 85, 198, 1),
                           onPressed: () {
-                            Get.offNamed(Routes.HOME);
+                            Get.offNamed(Routes.MAIN);
                           },
                         ),
                       ),
