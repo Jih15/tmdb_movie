@@ -7,6 +7,7 @@ class MovieModel {
   final double voteAverage;
   final String? releaseDate;
   final List<int> genreIds;
+  final String mediaType;
 
   MovieModel({
     required this.id,
@@ -17,18 +18,20 @@ class MovieModel {
     required this.voteAverage,
     this.releaseDate,
     required this.genreIds,
+    this.mediaType = 'movie',
   });
 
   factory MovieModel.fromJson(Map<String, dynamic> json) {
     return MovieModel(
       id: json['id'] ?? 0,
       title: json['title'] ?? json['name'] ?? '',
-      overview: json['overview'] ?? '',
+      overview: json['overview'] ?? 'Null',
       posterPath: json['poster_path'],
       backdropPath: json['backdrop_path'],
       voteAverage: (json['vote_average'] ?? 0).toDouble(),
       releaseDate: json['release_date'] ?? json['first_air_date'],
       genreIds: List<int>.from(json['genre_ids'] ?? []),
+      mediaType: json['media_type'] ?? 'movie',
     );
   }
 

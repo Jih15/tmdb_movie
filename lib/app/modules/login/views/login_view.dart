@@ -78,27 +78,19 @@ class LoginView extends GetView<LoginController> {
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      // SizedBox(
-                      //   width: 200,
-                      //   height: 32,
-                      //   child: CustomToast(
-                      //     backgroundColor: Color.fromRGBO(254, 242, 242, 1),
-                      //     borderColor: Color.fromRGBO(220, 38, 38, 0.1),
-                      //     text: 'Isi form yang dibutuhkan',
-                      //     textColor: Color.fromRGBO(185, 28, 28, 1),
-                      //     prefixIcon: Icons.cancel,
-                      //   ),
-                      // ),
                       const Gap(36),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 48,
-                        child: CustomTextfield(
-                          labelText: 'Alamat Email',
-                          controller: controller.emailController,
-                          hintText: '',
-                          keyboardType: TextInputType.emailAddress,
-                        ),
+                      Obx(() => 
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: CustomTextfield(
+                            labelText: 'Alamat Email',
+                            controller: controller.emailController,
+                            hintText: '',
+                            keyboardType: TextInputType.emailAddress,
+                            isError: controller.isEmailError.value,
+                          ),
+                        ),  
                       ),
                       const Gap(12),
                       Obx(
@@ -110,6 +102,7 @@ class LoginView extends GetView<LoginController> {
                             controller: controller.passwordController,
                             hintText: '',
                             obscureText: !controller.isPasswordVisible.value,
+                            isError: controller.isPasswordError.value,
                             suffixIcon: IconButton(
                               icon: Icon(
                                 controller.isPasswordVisible.value

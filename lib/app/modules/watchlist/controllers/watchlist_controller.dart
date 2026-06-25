@@ -1,23 +1,8 @@
 import 'package:get/get.dart';
 
 class WatchlistController extends GetxController {
-  //TODO: Implement WatchlistController
+  final selectedFilter = 0.obs;
+  final filters = ['Semua', 'Film', 'Serial TV'];
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  void changeFilter(int index) => selectedFilter.value = index;
 }

@@ -43,70 +43,75 @@ class HomeView extends GetView<HomeController> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: controller.fetchAll,
-          color: const Color.fromRGBO(63, 85, 198, 1),
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              children: [
-                // Trending 
-                _SectionTitle(
-                  leading: 'Trending',
-                  subLeading: 'Hari ini',
-                  onPressed: () => Get.toNamed(Routes.TRENDING),
-                ),
-                const Gap(16),
-                Obx(() => controller.isLoadingTrending.value
+      body: RefreshIndicator(
+        onRefresh: controller.fetchAll,
+        color: const Color.fromRGBO(63, 85, 198, 1),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              // Trending
+              _SectionTitle(
+                leading: 'Trending',
+                subLeading: 'Hari ini',
+                onPressed: () => Get.toNamed(Routes.TRENDING),
+              ),
+              const Gap(16),
+              Obx(
+                () => controller.isLoadingTrending.value
                     ? _buildCarouselSkeleton()
                     : SizedBox(
                         height: 272,
                         child: _buildCarousel(controller.trendingMovies),
-                      )),
-                const Gap(24),
+                      ),
+              ),
+              const Gap(24),
 
-                // Baru Rilis 
-                _SectionTitle(
-                  leading: 'Baru Rilis',
-                  subLeading: _currentMonthLabel(),
-                  onPressed: () => Get.toNamed(Routes.RELEASE),
-                ),
-                const Gap(16),
-                Obx(() => controller.isLoadingNowPlaying.value
+              // Baru Rilis
+              _SectionTitle(
+                leading: 'Baru Rilis',
+                subLeading: _currentMonthLabel(),
+                onPressed: () => Get.toNamed(Routes.RELEASE),
+              ),
+              const Gap(16),
+              Obx(
+                () => controller.isLoadingNowPlaying.value
                     ? _buildHorizontalSkeleton()
                     : SizedBox(
                         height: 240,
                         child: _buildHorizontalListView(
-                            controller.nowPlayingMovies),
-                      )),
-                const Gap(24),
+                          controller.nowPlayingMovies,
+                        ),
+                      ),
+              ),
+              const Gap(24),
 
-                // Rating Tertinggi 
-                _SectionTitle(
-                  leading: 'Rating Tertinggi',
-                  onPressed: () {},
-                ),
-                const Gap(16),
-                Obx(() => controller.isLoadingTopRated.value
+              // Rating Tertinggi
+              _SectionTitle(leading: 'Rating Tertinggi', onPressed: () {}),
+              const Gap(16),
+              Obx(
+                () => controller.isLoadingTopRated.value
                     ? _buildCarouselSkeleton()
                     : SizedBox(
                         height: 272,
                         child: _buildCarousel(controller.topRatedMovies),
-                      )),
-                const Gap(24),
+                      ),
+              ),
+              const Gap(24),
 
-                // Genre
-                const _SectionTitle(leading: 'Jelajahi Film & Serial TV'),
-                const Gap(16),
-                Obx(() => controller.isLoadingGenres.value
+              // Genre
+              const _SectionTitle(leading: 'Jelajahi Film & Serial TV'),
+              const Gap(16),
+              Obx(
+                () => controller.isLoadingGenres.value
                     ? const SizedBox(
                         height: 48,
-                        child: Center(child: CircularProgressIndicator()))
-                    : _buildGenre()),
-              ],
-            ),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    : _buildGenre(),
+              ),
+            ],
           ),
         ),
       ),
@@ -120,69 +125,78 @@ class HomeView extends GetView<HomeController> {
       separatorBuilder: (_, __) => const Gap(12),
       itemBuilder: (_, i) {
         final movie = movies[i];
-        return Container(
-          width: 320,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border:
-                Border.all(color: const Color.fromRGBO(63, 85, 198, 0.1)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Poster
-              ClipRRect(
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(16)),
-                child: movie.backdropUrl.isNotEmpty
-                    ? Image.network(
-                        movie.backdropUrl,
-                        width: double.infinity,
-                        height: 180,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _posterPlaceholder(),
-                      )
-                    : _posterPlaceholder(),
-              ),
-              // Info
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            movie.title,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const Gap(8),
-                        _VoteBadge(percent: movie.votePercent),
-                      ],
-                    ),
-                    const Gap(4),
-                    Text(
-                      movie.overview,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w400,
-                        color: Color.fromRGBO(113, 116, 125, 1),
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+        return GestureDetector(
+          onTap: () {
+            Get.toNamed(Routes.DETAIL);
+          },
+          child: Container(
+            width: 320,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color.fromRGBO(63, 85, 198, 0.1)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Poster
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(16),
+                  ),
+                  child: movie.backdropUrl.isNotEmpty
+                      ? Image.network(
+                          movie.backdropUrl,
+                          width: double.infinity,
+                          height: 180,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => _posterPlaceholder(),
+                        )
+                      : _posterPlaceholder(),
                 ),
-              ),
-            ],
+                // Info
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              movie.title,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Gap(8),
+                          _VoteBadge(percent: movie.votePercent),
+                        ],
+                      ),
+                      const Gap(4),
+                      Text(
+                        movie.overview.isNotEmpty
+                            ? movie.overview
+                            : 'Tidak ada deskripsi',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w400,
+                          color: Color.fromRGBO(113, 116, 125, 1),
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -254,7 +268,7 @@ class HomeView extends GetView<HomeController> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color.fromRGBO(63, 85, 198, 0.2)
+                  color: const Color.fromRGBO(63, 85, 198, 0.2),
                 ),
               ),
               child: Text(
@@ -301,15 +315,28 @@ class HomeView extends GetView<HomeController> {
       width: double.infinity,
       height: 180,
       color: const Color.fromRGBO(63, 85, 198, 0.08),
-      child: const Icon(Icons.movie_outlined,
-          color: Color.fromRGBO(63, 85, 198, 0.3), size: 48),
+      child: const Icon(
+        Icons.movie_outlined,
+        color: Color.fromRGBO(63, 85, 198, 0.3),
+        size: 48,
+      ),
     );
   }
 
   String _currentMonthLabel() {
     const months = [
-      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+      'Januari',
+      'Februari',
+      'Maret',
+      'April',
+      'Mei',
+      'Juni',
+      'Juli',
+      'Agustus',
+      'September',
+      'Oktober',
+      'November',
+      'Desember',
     ];
     return months[DateTime.now().month - 1];
   }
@@ -336,10 +363,8 @@ class _SectionTitle extends StatelessWidget {
           children: [
             Text(
               leading,
-              style: const TextStyle(
-                fontSize: 18, 
-                fontWeight: FontWeight.w700)
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
             if (subLeading.isNotEmpty) ...[
               const Gap(4),
               Text(
@@ -347,8 +372,8 @@ class _SectionTitle extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
-                  color: Color.fromRGBO(113, 116, 125, 1)
-                )
+                  color: Color.fromRGBO(113, 116, 125, 1),
+                ),
               ),
             ],
           ],
@@ -359,16 +384,19 @@ class _SectionTitle extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: const [
-                Text('Lihat Semua',
-                    style: TextStyle(
-                      color: Color.fromRGBO(63, 85, 198, 1),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    )),
+                Text(
+                  'Lihat Semua',
+                  style: TextStyle(
+                    color: Color.fromRGBO(63, 85, 198, 1),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
                 Gap(4),
-                Icon(Icons.arrow_forward_ios_rounded,
-                  size: 16, 
-                  color: Color.fromRGBO(63, 85, 198, 1)
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 16,
+                  color: Color.fromRGBO(63, 85, 198, 1),
                 ),
               ],
             ),
@@ -390,12 +418,10 @@ class _VoteBadge extends StatelessWidget {
         color: const Color.fromRGBO(250, 204, 21, 1),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Text(percent,
-          style: const TextStyle(
-            fontSize: 10, 
-            fontWeight: FontWeight.w700
-          )
-        ),
+      child: Text(
+        percent,
+        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
+      ),
     );
   }
 }

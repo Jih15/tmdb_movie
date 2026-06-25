@@ -9,6 +9,9 @@ abstract class Routes {
   static const WATCHLIST = _Paths.WATCHLIST;
   static const TRENDING = _Paths.TRENDING;
   static const RELEASE = _Paths.RELEASE;
+  static const MAIN = _Paths.MAIN;
+  static const PROFILE = _Paths.PROFILE;
+  static const DETAIL = _Paths.DETAIL;
 }
 
 abstract class _Paths {
@@ -19,4 +22,7 @@ abstract class _Paths {
   static const WATCHLIST = '/watchlist';
   static const TRENDING = '/trending';
   static const RELEASE = '/release';
+  static const MAIN = '/main';
+  static const PROFILE = '/profile';
+  static const DETAIL = '/detail';
 }

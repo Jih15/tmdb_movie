@@ -26,54 +26,76 @@ class WatchlistView extends GetView<WatchlistController> {
           ],
         ),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  CustomButton(
-                    label: 'Semua', 
-                    onPressed: (){}, 
-                    borderColor: Colors.transparent,
-                  ),
-                  Gap(8),
-                  CustomButton(
-                    label: 'Film', 
-                    onPressed: (){}, 
-                    backgroundColor: Color.fromRGBO(229, 233, 250, 1),
-                    borderColor: const Color.fromARGB(0, 224, 236, 255),
-                    textColor: Color.fromRGBO(63, 85, 198, 1),
-                  ),
-                  Gap(8),
-                  CustomButton(
-                    label: 'Serial TV', 
-                    onPressed: (){}, 
-                    backgroundColor: Color.fromRGBO(229, 233, 250, 1),
-                    borderColor: const Color.fromARGB(0, 224, 236, 255),
-                    textColor: Color.fromRGBO(63, 85, 198, 1),
-                  ),
-                ],
+      body: Column(
+        children: [
+          // Filter chips
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            child: Obx(() => Row(
+                children: List.generate(controller.filters.length, (index) {
+                  final isSelected = controller.selectedFilter.value == index;
+                  return Padding(
+                    padding: EdgeInsets.only(
+                      right: index < controller.filters.length - 1 ? 8 : 0,
+                    ),
+                    child: GestureDetector(
+                      onTap: () => controller.changeFilter(index),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? const Color.fromRGBO(63, 85, 198, 1)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: const Color.fromRGBO(63, 85, 198, 0.2),
+                          ),
+                        ),
+                        child: Text(
+                          controller.filters[index],
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: isSelected ? Colors.white : Colors.black87,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
               ),
-              Gap(240),
-              SizedBox(
-                height: 220,
-                child: Image.asset('assets/images/empty.png'),
-              ),
-              Gap(24),
-              Text(
-                'Watchlistmu masih kosong.\n Yuk, tambahkan yang ingin kamu tonton!',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Color.fromRGBO(113, 116, 125, 1),
-                ),
-                textAlign: TextAlign.center,
-              )
-            ],
+            ),
           ),
-        ),
+          // const Gap(8),
+          Gap(240),
+          SizedBox(
+            height: 220,
+            child: Image.asset('assets/images/empty.png'),
+          ),
+          Gap(24),
+          Text(
+            'Watchlistmu masih kosong.\n Yuk, tambahkan yang ingin kamu tonton!',
+            style: TextStyle(
+              fontSize: 14,
+              color: Color.fromRGBO(113, 116, 125, 1),
+            ),
+            textAlign: TextAlign.center,
+          ),
+          // List
+          // Expanded(
+          //   child: ListView.separated(
+          //     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          //     itemCount: 5,
+          //     separatorBuilder: (_, __) => const Gap(16),
+          //     itemBuilder: (context, index) => _buildCard(),
+          //   ),
+          // ),
+        ],
       ),
+
     );
   }
 }

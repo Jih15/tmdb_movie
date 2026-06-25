@@ -65,7 +65,7 @@ class SplashController extends GetxController
     if (isClosed) return;
 
     if (AuthService.to.isLoggedIn) {
-      Get.offNamed(Routes.HOME);
+      Get.offNamed(Routes.MAIN);
     } else {
       Get.offNamed(Routes.LOGIN);
     }

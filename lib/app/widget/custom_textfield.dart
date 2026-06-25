@@ -8,6 +8,7 @@ class CustomTextfield extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool obscureText;
   final Widget? suffixIcon;
+  final bool isError; 
 
   const CustomTextfield({
     super.key,
@@ -17,7 +18,8 @@ class CustomTextfield extends StatelessWidget {
     this.validator,
     this.keyboardType,
     this.obscureText = false,
-    this.suffixIcon
+    this.suffixIcon,
+    this.isError = false, 
   });
 
   @override
@@ -29,21 +31,35 @@ class CustomTextfield extends StatelessWidget {
       obscureText: obscureText,
       decoration: InputDecoration(
         labelText: labelText,
-        floatingLabelStyle: TextStyle(fontSize: 16, color: Colors.grey),
-        labelStyle: TextStyle(color: Colors.grey, fontSize: 13),
+        floatingLabelStyle: TextStyle(
+          fontSize: 16,
+          color: isError ? Color.fromRGBO(239, 68, 68, 1) : Colors.grey,
+        ),
+        labelStyle: TextStyle(
+          color: isError ? Color.fromRGBO(239, 68, 68, 1) : Colors.grey,
+          fontSize: 13,
+        ),
         hintText: hintText,
         suffixIcon: suffixIcon,
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(300)),
-          borderSide: BorderSide(color: Color.fromRGBO(238, 238, 238, 1)),
+          borderRadius: const BorderRadius.all(Radius.circular(300)),
+          borderSide: isError
+              ? const BorderSide(color: Color.fromRGBO(239, 68, 68, 1))
+              : const BorderSide(color: Color.fromRGBO(238, 238, 238, 1)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(300)),
-          borderSide: BorderSide(color: Color.fromRGBO(63, 85, 198, 1)),
+          borderRadius: const BorderRadius.all(Radius.circular(300)),
+          borderSide: isError
+              ? const BorderSide(color: Color.fromRGBO(239, 68, 68, 1))
+              : const BorderSide(color: Color.fromRGBO(63, 85, 198, 1)),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(300)),
-          borderSide: BorderSide(color: Color.fromRGBO(239, 68, 68, 1)),
+          borderRadius: const BorderRadius.all(Radius.circular(300)),
+          borderSide: const BorderSide(color: Color.fromRGBO(239, 68, 68, 1)),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(300)),
+          borderSide: const BorderSide(color: Color.fromRGBO(239, 68, 68, 1)),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:tmdb_movie/app/data/models/movie_model.dart';
 import '../controllers/release_controller.dart';
 
 class ReleaseView extends GetView<ReleaseController> {
@@ -75,19 +76,32 @@ class ReleaseView extends GetView<ReleaseController> {
 
           // List
           Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              itemCount: 5,
-              separatorBuilder: (_, __) => const Gap(16),
-              itemBuilder: (context, index) => _buildCard(),
-            ),
+            child: Obx(() {
+              if (controller.isLoading.value) {
+                return _buildSkeletonList();
+              }
+
+              final items = controller.displayedItems;
+
+              if (items.isEmpty) {
+                return const Center(child: Text('Belum ada data'));
+              }
+
+              return ListView.separated(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                itemCount: items.length,
+                separatorBuilder: (_, __) => const Gap(16),
+                itemBuilder: (context, index) => _buildCard(items[index]),
+              );
+            }),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildCard() {
+  Widget _buildCard(MovieModel movie) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
@@ -105,10 +119,13 @@ class ReleaseView extends GetView<ReleaseController> {
                 child: SizedBox(
                   width: double.infinity,
                   height: 200,
-                  child: Image.asset(
-                    'assets/images/thumbnail.png',
-                    fit: BoxFit.cover,
-                  ),
+                  child: movie.backdropUrl.isNotEmpty
+                      ? Image.network(
+                          movie.backdropUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => _posterPlaceholder(),
+                        )
+                      : _posterPlaceholder(),
                 ),
               ),
               Positioned(
@@ -125,12 +142,12 @@ class ReleaseView extends GetView<ReleaseController> {
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.star, size: 12, color: Colors.black),
-                      Gap(4),
+                    children: [
+                      const Icon(Icons.star, size: 12, color: Colors.black),
+                      const Gap(4),
                       Text(
-                        '58%',
-                        style: TextStyle(
+                        movie.votePercent,
+                        style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -146,14 +163,21 @@ class ReleaseView extends GetView<ReleaseController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Joker: Folie à Deux',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                Text(
+                  movie.title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const Gap(4),
-                const Text(
-                  'While struggling with his dual identity, Arthur Fleck not only stumbles upon true love, but also finds the music...',
-                  style: TextStyle(
+                Text(
+                  movie.overview.isNotEmpty
+                      ? movie.overview
+                      : 'Tidak ada deskripsi',
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: Color.fromRGBO(113, 116, 125, 1),
@@ -165,6 +189,34 @@ class ReleaseView extends GetView<ReleaseController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSkeletonList() {
+    return ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      itemCount: 4,
+      separatorBuilder: (_, __) => const Gap(16),
+      itemBuilder: (_, __) => Container(
+        height: 280,
+        decoration: BoxDecoration(
+          color: Colors.grey.shade200,
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+    );
+  }
+
+  Widget _posterPlaceholder() {
+    return Container(
+      width: double.infinity,
+      height: 200,
+      color: const Color.fromRGBO(63, 85, 198, 0.08),
+      child: const Icon(
+        Icons.movie_outlined,
+        color: Color.fromRGBO(63, 85, 198, 0.3),
+        size: 48,
       ),
     );
   }

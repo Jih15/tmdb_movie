@@ -19,10 +19,14 @@ class TmdbService extends GetxService {
     return this;
   }
 
-  Future<List<MovieModel>> getTrending({String timeWindow = 'day'}) async {
+  Future<List<MovieModel>> getTrending({
+    String timeWindow = 'day',
+    String mediaType = 'all', 
+  }) async {
     try {
       final res = await http.get(
-        Uri.parse('$_baseUrl/trending/movie/$timeWindow?language=id-ID'),
+        Uri.parse(
+            '$_baseUrl/trending/$mediaType/$timeWindow?language=id-ID'),
         headers: _headers,
       );
       if (res.statusCode == 200) {
@@ -87,6 +91,24 @@ class TmdbService extends GetxService {
       }
     } catch (e) {
       print('getGenres error: $e');
+    }
+    return [];
+  }
+
+  Future<List<MovieModel>> getOnTheAirTv() async {
+    try {
+      final res = await http.get(
+        Uri.parse('$_baseUrl/tv/on_the_air?language=id-ID'),
+        headers: _headers,
+      );
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        return (data['results'] as List)
+            .map((e) => MovieModel.fromJson(e))
+            .toList();
+      }
+    } catch (e) {
+      print('getOnTheAirTv error: $e');
     }
     return [];
   }
